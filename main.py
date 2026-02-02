@@ -1,3 +1,4 @@
+import sys
 from turtle import update
 
 import pygame
@@ -5,7 +6,7 @@ import pygame
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_event, log_state
 from player import Player
 
 
@@ -36,6 +37,11 @@ def main():
         dt = clock.tick(60) / 1000
         updatable.update(dt)
         screen.fill("black")
+        for obj in asteroids:
+            if player.collides_with(obj):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
         for obj in drawable:
             obj.draw(screen)
         pygame.display.flip()
